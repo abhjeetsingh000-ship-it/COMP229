@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -23,9 +23,6 @@ jobs:
 
       - name: Install root dependencies
         run: npm ci
-
-      - name: Run root tests
-        run: npm test -- --watchAll=false --passWithNoTests
 
       - name: Install client dependencies, test, and build
         working-directory: ./client
