@@ -11,7 +11,13 @@ mongoose.connect(config.mongoUri)
     console.error(`Cannot connect to database: ${err.message}`);
     process.exit();
   });
+const path = require("path");
 
+app.use(express.static(path.join(__dirname, "client/build")));
+
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "client/build", "index.html"));
+});
 app.listen(config.port, () => {
   console.log(`Server is running on port ${config.port}`);
 });
