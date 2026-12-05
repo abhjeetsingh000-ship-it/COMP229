@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 
 const API_URL = 'http://localhost:3000/api/contacts';
 
@@ -20,15 +20,15 @@ function Contact() {
   const storedUser = JSON.parse(localStorage.getItem('user') || 'null');
   const isAdmin = storedUser?.role === 'admin';
 
-  const getHeaders = () => {
+  const getHeaders = useCallback(() => {
     const headers = { 'Content-Type': 'application/json' };
     if (token) {
       headers.Authorization = `Bearer ${token}`;
     }
     return headers;
-  };
+  }, [token]);
 
-  const fetchContacts = async () => {
+  const fetchContacts = useCallback(async () => {
     if (!isAdmin) {
       return;
     }
@@ -47,11 +47,11 @@ function Contact() {
       console.error(err);
       setError('Error connecting to server');
     }
-  };
+  }, [isAdmin, getHeaders]);
 
   useEffect(() => {
     fetchContacts();
-  }, [isAdmin]);
+  }, [fetchContacts]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
